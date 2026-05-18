@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: order-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    # -------------------------
+    # PRODUCER CONFIG
+    # -------------------------
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      #value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+
+
+    # -------------------------
+    # CONSUMER CONFIG
+    # -------------------------
+    consumer:
+      group-id: order-service-group
+      auto-offset-reset: earliest   # reads old messages if no offset exists
+
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      #value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      # Avro deserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+
+    properties:
+      # For JSON deserialization into POJO
+      #spring.json.trusted.packages: "*"
+
+      # Schema Registry URL
+      schema.registry.url: http://localhost:8081
+
+      # Returns generated Avro class instead of GenericRecord
+      specific.avro.reader: true
+
+
+server:
+  port: 8082
+
+

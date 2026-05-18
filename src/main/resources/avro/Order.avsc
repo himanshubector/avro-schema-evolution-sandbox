@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "Order",
+  "namespace": "com.hims.orders.avro",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "customerId", "type": "string" },
+    { "name": "amount", "type": "long" },
+    { "name": "currency", "type": "string", "default": "EUR" },
+    { "name": "paymentType", "type": "string" , "default": "CARD" },
+    { "name": "customerCity", "type": "string" , "default": "Belgium"}
+  ]
+}
